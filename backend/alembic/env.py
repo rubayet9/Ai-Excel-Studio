@@ -10,10 +10,19 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+import app.infrastructure.database.models  # noqa: F401 - Register all models with Base.metadata
+from app.core.config import settings
 from app.infrastructure.database.base import Base
+from app.infrastructure.database.engine import _ensure_db_dir
+
+# Ensure target database directory exists
+_ensure_db_dir(settings.DATABASE_URL)
 
 # Alembic Config object
 config = context.config
+
+# Overwrite sqlalchemy.url from application settings
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 # Configure Python logging from alembic.ini
 if config.config_file_name is not None:

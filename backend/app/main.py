@@ -14,9 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes import health
+from app.application.services.workspace_service import WorkspaceService
 from app.core.config import settings
 from app.core.exceptions import AppError
 from app.core.logging import get_logger, setup_logging
+from app.infrastructure.database.engine import init_db
+from app.infrastructure.database.session import async_session_factory
 
 logger = get_logger(__name__)
 
@@ -30,6 +33,12 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
         version="0.1.0",
         env=settings.APP_ENV,
     )
+
+    # Initialize database tables and bootstrap default workspace
+    await init_db()
+    async with async_session_factory() as session:
+        await WorkspaceService.get_or_create_default_workspace(session)
+
     yield
     logger.info("AI Excel Studio backend shutting down")
 
