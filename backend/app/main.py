@@ -13,13 +13,14 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import health
+from app.api.routes import files, health, projects
 from app.application.services.workspace_service import WorkspaceService
 from app.core.config import settings
 from app.core.exceptions import AppError
 from app.core.logging import get_logger, setup_logging
 from app.infrastructure.database.engine import init_db
 from app.infrastructure.database.session import async_session_factory
+from app.infrastructure.filesystem.cleanup_service import CleanupService
 
 logger = get_logger(__name__)
 
@@ -38,6 +39,9 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     await init_db()
     async with async_session_factory() as session:
         await WorkspaceService.get_or_create_default_workspace(session)
+
+    # Execute non-destructive startup temp cleanup
+    CleanupService.run_startup_cleanup()
 
     yield
     logger.info("AI Excel Studio backend shutting down")
@@ -97,6 +101,8 @@ def create_app() -> FastAPI:
 
     # --- Routes ---
     application.include_router(health.router, prefix="/api/v1", tags=["Health"])
+    application.include_router(projects.router, prefix="/api/v1", tags=["Projects"])
+    application.include_router(files.router, prefix="/api/v1", tags=["Files"])
 
     return application
 
