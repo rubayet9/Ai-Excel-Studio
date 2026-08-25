@@ -1,0 +1,33 @@
+{
+  "name": "ai-excel-studio",
+  "version": "0.1.0",
+  "description": "AI-powered spreadsheet automation desktop application",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n backend,frontend,desktop -c blue,green,magenta \"pnpm dev:backend\" \"pnpm dev:frontend\" \"pnpm --filter @ai-excel-studio/desktop dev\"",
+    "dev:backend": "cd backend && .venv\\Scripts\\python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:frontend": "pnpm --filter @ai-excel-studio/frontend dev",
+    "dev:desktop": "pnpm --filter @ai-excel-studio/desktop dev",
+    "build": "pnpm --filter @ai-excel-studio/frontend build && pnpm --filter @ai-excel-studio/desktop build",
+    "build:frontend": "pnpm --filter @ai-excel-studio/frontend build",
+    "build:desktop": "pnpm --filter @ai-excel-studio/desktop build",
+    "package": "pnpm build && pnpm --filter @ai-excel-studio/desktop package",
+    "test": "pnpm test:backend",
+    "test:backend": "cd backend && .venv\\Scripts\\python -m pytest",
+    "lint": "pnpm lint:frontend && pnpm lint:backend",
+    "lint:frontend": "pnpm --filter @ai-excel-studio/frontend lint",
+    "lint:backend": "cd backend && .venv\\Scripts\\python -m ruff check .",
+    "typecheck": "pnpm --filter @ai-excel-studio/frontend typecheck",
+    "clean": "rimraf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist apps/frontend/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   AI Excel Studio — Global Styles
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-surface-800;
+  }
+
+  body {
+    @apply bg-surface-950 text-gray-100 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-600;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-500/30 text-white;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-surface-900/60 backdrop-blur-xl border border-surface-800/50
+           rounded-xl shadow-lg;
+  }
+
+  /* Subtle glow border on hover */
+  .glow-border {
+    @apply relative overflow-hidden;
+  }
+  .glow-border::before {
+    content: "";
+    @apply absolute inset-0 rounded-xl;
+    background: linear-gradient(
+      135deg,
+      rgba(45, 84, 255, 0.1) 0%,
+      transparent 50%,
+      rgba(45, 84, 255, 0.05) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Status indicator dot */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  .status-dot--healthy {
+    @apply bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)];
+  }
+  .status-dot--warning {
+    @apply bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.5)];
+  }
+  .status-dot--error {
+    @apply bg-red-400 shadow-[0_0_6px_rgba(248,113,113,0.5)];
+  }
+
+  /* Prompt input */
+  .prompt-input {
+    @apply w-full bg-surface-900/80 border border-surface-700/50 rounded-xl
+           px-4 py-3 text-gray-100 placeholder-surface-500
+           focus:outline-none focus:border-brand-500/50 focus:ring-2
+           focus:ring-brand-500/20 transition-all duration-200;
+  }
+
+  /* Action button */
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium
+           px-4 py-2 rounded-lg transition-all duration-200
+           shadow-md hover:shadow-glow active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-800 hover:bg-surface-700 text-gray-200 font-medium
+           px-4 py-2 rounded-lg transition-all duration-200 border
+           border-surface-700/50 hover:border-surface-600;
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-200 hover:bg-surface-800/50
+           px-3 py-2 rounded-lg transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r
+           from-brand-400 to-blue-400;
+  }
+}

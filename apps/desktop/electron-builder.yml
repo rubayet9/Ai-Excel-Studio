@@ -1,0 +1,38 @@
+appId: com.aiexcelstudio.app
+productName: AI Excel Studio
+copyright: Copyright © 2026 AI Excel Studio
+
+directories:
+  output: ../../release
+  buildResources: ../../assets
+
+files:
+  - dist-electron/**/*
+  - frontend-dist/**/*
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: ../../assets/icons/icon.ico
+  artifactName: AI-Excel-Studio-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AI Excel Studio
+  uninstallDisplayName: AI Excel Studio
+
+extraResources:
+  - from: ../../backend
+    to: backend
+    filter:
+      - "**/*"
+      - "!.venv/**"
+      - "!__pycache__/**"
+      - "!tests/**"
+      - "!.pytest_cache/**"

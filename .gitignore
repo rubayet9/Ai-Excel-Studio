@@ -1,0 +1,98 @@
+# ============================================================
+# AI Excel Studio — .gitignore
+# ============================================================
+
+# --- Node / JavaScript ---
+node_modules/
+dist/
+dist-electron/
+frontend-dist/
+build/
+out/
+*.tsbuildinfo
+.vite/
+*.local
+
+# --- pnpm ---
+.pnpm-store/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+*.whl
+.venv/
+venv/
+env/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# --- Electron ---
+release/
+*.dmg
+*.exe
+*.AppImage
+*.snap
+*.deb
+*.rpm
+!scripts/**/*.exe
+
+# --- Database ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Environment ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --- OS ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# --- App Data (runtime) ---
+appdata/
+temp/
+cache/
+
+# --- Test ---
+test-results/
+playwright-report/
+
+# --- Alembic ---
+alembic/versions/*.pyc

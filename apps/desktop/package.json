@@ -1,0 +1,23 @@
+{
+  "name": "@ai-excel-studio/desktop",
+  "version": "0.1.0",
+  "description": "AI Excel Studio — Electron Desktop Shell",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "tsc -p electron/tsconfig.json",
+    "package": "electron-builder --win",
+    "package:dir": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "electron-is-dev": "^3.0.1"
+  },
+  "devDependencies": {
+    "electron": "^35.1.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^22.10.0"
+  }
+}
