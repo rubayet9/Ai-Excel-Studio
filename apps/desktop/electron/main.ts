@@ -45,9 +45,7 @@ function createMainWindow(): void {
         responseHeaders: {
           ...details.responseHeaders,
           "Content-Security-Policy": [
-            isDev
-              ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:*; img-src 'self' data: blob:"
-              : "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http://127.0.0.1:*; img-src 'self' data: blob:",
+            "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:*; img-src 'self' data: blob:",
           ],
         },
       });
@@ -63,6 +61,11 @@ function createMainWindow(): void {
     mainWindow.loadFile(indexPath);
   }
 
+  // Handle load errors
+  mainWindow.webContents.on("did-fail-load", (_event, errorCode, errorDescription) => {
+    console.error(`Failed to load frontend: ${errorCode} - ${errorDescription}`);
+  });
+
   // Show when ready
   mainWindow.once("ready-to-show", () => {
     mainWindow?.show();
@@ -74,27 +77,39 @@ function createMainWindow(): void {
 }
 
 // --- Python Backend Process Manager ---
+function findPythonBinary(): string {
+  const candidates = [
+    path.join(__dirname, "../../backend/.venv/Scripts/python.exe"),
+    path.join(__dirname, "../../backend/.venv/bin/python"),
+    path.join(process.resourcesPath, "backend/python/python.exe"),
+    path.join(process.resourcesPath, "backend/.venv/Scripts/python.exe"),
+    path.join(process.resourcesPath, "../backend/.venv/Scripts/python.exe"),
+    "python",
+    "py",
+  ];
+
+  for (const c of candidates) {
+    if (c === "python" || c === "py" || fs.existsSync(c)) {
+      return c;
+    }
+  }
+  return "python";
+}
+
 function startBackend(): void {
   if (backendProcess) return;
 
-  const venvPython = isDev
-    ? path.join(__dirname, "../../backend/.venv/Scripts/python.exe")
-    : path.join(process.resourcesPath, "backend/python/python.exe");
-
+  const pythonBin = findPythonBinary();
   const backendDir = isDev
     ? path.join(__dirname, "../../backend")
-    : path.join(process.resourcesPath, "backend");
+    : (fs.existsSync(path.join(process.resourcesPath, "backend"))
+        ? path.join(process.resourcesPath, "backend")
+        : path.join(__dirname, "../../backend"));
 
-  // Check if Python exists
-  if (!fs.existsSync(venvPython)) {
-    console.error(`Python not found at: ${venvPython}`);
-    return;
-  }
-
-  console.log(`Starting backend: ${venvPython} -m uvicorn app.main:app`);
+  console.log(`Starting backend with: ${pythonBin} in ${backendDir}`);
 
   backendProcess = spawn(
-    venvPython,
+    pythonBin,
     [
       "-m",
       "uvicorn",

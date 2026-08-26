@@ -43,6 +43,7 @@ coverage.xml
 # --- Electron ---
 release/
 dist-release/
+dist-app/
 *.dmg
 *.exe
 *.AppImage

@@ -3,7 +3,7 @@ productName: AI Excel Studio
 copyright: Copyright © 2026 AI Excel Studio
 
 directories:
-  output: ../../dist-release
+  output: ../../dist-app
   buildResources: ../../assets
 
 files:
