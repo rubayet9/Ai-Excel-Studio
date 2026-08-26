@@ -14,11 +14,13 @@ ALLOWED_EXCEL_EXTENSIONS = {".xlsx", ".xls", ".xlsm", ".xlsb"}
 ALLOWED_CSV_EXTENSIONS = {".csv", ".tsv"}
 ALLOWED_PDF_EXTENSIONS = {".pdf"}
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+ALLOWED_EXPORT_EXTENSIONS = {".xlsx", ".csv", ".tsv", ".json", ".html", ".pdf"}
 ALLOWED_UPLOAD_EXTENSIONS = (
     ALLOWED_EXCEL_EXTENSIONS
     | ALLOWED_CSV_EXTENSIONS
     | ALLOWED_PDF_EXTENSIONS
     | ALLOWED_IMAGE_EXTENSIONS
+    | ALLOWED_EXPORT_EXTENSIONS
 )
 
 # --- MIME Types ---
@@ -33,6 +35,8 @@ MIME_TYPE_MAP = {
     ".jpeg": "image/jpeg",
     ".png": "image/png",
     ".webp": "image/webp",
+    ".json": "application/json",
+    ".html": "text/html",
 }
 
 # --- Job ---

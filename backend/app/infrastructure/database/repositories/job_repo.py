@@ -36,7 +36,11 @@ class JobRepository(BaseRepository[Job]):
         limit: int = 50,
     ) -> Sequence[Job]:
         """List recent jobs for a project, optionally filtered by status."""
-        stmt = select(Job).where(Job.project_id == project_id)
+        stmt = (
+            select(Job)
+            .options(selectinload(Job.steps))
+            .where(Job.project_id == project_id)
+        )
         if status:
             stmt = stmt.where(Job.status == status)
         stmt = stmt.order_by(Job.created_at.desc()).limit(limit)

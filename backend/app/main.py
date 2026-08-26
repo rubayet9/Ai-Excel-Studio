@@ -13,7 +13,20 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import files, health, projects
+from app.api.routes import (
+    ai,
+    cleaning,
+    diagnostics,
+    export,
+    files,
+    health,
+    ingestion,
+    jobs,
+    places,
+    projects,
+    templates,
+    workbooks,
+)
 from app.application.services.workspace_service import WorkspaceService
 from app.core.config import settings
 from app.core.exceptions import AppError
@@ -42,6 +55,21 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
 
     # Execute non-destructive startup temp cleanup
     CleanupService.run_startup_cleanup()
+
+    # Register deterministic tools for AI orchestration
+    from app.tools.cleaning_tools import register_cleaning_tools
+    from app.tools.excel_tools import register_excel_tools
+    from app.tools.export_tools import register_export_tools
+    from app.tools.ingestion_tools import register_ingestion_tools
+    from app.tools.places_tools import register_places_tools
+    from app.tools.template_tools import register_template_tools
+
+    register_excel_tools()
+    register_ingestion_tools()
+    register_cleaning_tools()
+    register_places_tools()
+    register_template_tools()
+    register_export_tools()
 
     yield
     logger.info("AI Excel Studio backend shutting down")
@@ -103,6 +131,15 @@ def create_app() -> FastAPI:
     application.include_router(health.router, prefix="/api/v1", tags=["Health"])
     application.include_router(projects.router, prefix="/api/v1", tags=["Projects"])
     application.include_router(files.router, prefix="/api/v1", tags=["Files"])
+    application.include_router(workbooks.router, prefix="/api/v1", tags=["Workbooks"])
+    application.include_router(ai.router, prefix="/api/v1", tags=["AI"])
+    application.include_router(jobs.router, prefix="/api/v1", tags=["Jobs"])
+    application.include_router(ingestion.router, prefix="/api/v1", tags=["Ingestion"])
+    application.include_router(cleaning.router, prefix="/api/v1", tags=["Cleaning"])
+    application.include_router(places.router, prefix="/api/v1", tags=["Places"])
+    application.include_router(templates.router, prefix="/api/v1", tags=["Templates"])
+    application.include_router(export.router, prefix="/api/v1", tags=["Export"])
+    application.include_router(diagnostics.router, prefix="/api/v1", tags=["Diagnostics"])
 
     return application
 

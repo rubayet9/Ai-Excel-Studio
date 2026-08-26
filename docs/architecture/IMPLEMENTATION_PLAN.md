@@ -2,22 +2,18 @@
 
 This document tracks the implementation phases and serves as the living architecture reference.
 
-## Current Phase: 1 — Scaffold
+## Current Phase: 6 — AI Command Engine
 
 ### Completed
-- [x] Phase 0: Environment inspection
-- [x] Phase 0: Git repository initialized
-- [x] Phase 0: Configuration files (.gitignore, .editorconfig, .env.example)
-- [x] Phase 0: Architecture documentation
+- [x] Phase 0: Environment inspection, git init, config files, docs
+- [x] Phase 1: Monorepo (pnpm), FastAPI backend, Electron shell, React frontend, shared types
+- [x] Phase 2: Database models, repositories, Alembic migration
+- [x] Phase 3: File management, path security, REST API
+- [x] Phase 4: Excel Engine (openpyxl, pandas, tool registry, 24 tools, 105 tests)
+- [x] Phase 5: Spreadsheet UI (interactive data grid, formula bar, toolbar, sheet tabs, modals)
 
-### In Progress
-- [ ] Phase 1: Monorepo setup (pnpm workspace)
-- [ ] Phase 1: Python FastAPI backend scaffold
-- [ ] Phase 1: Electron desktop shell
-- [ ] Phase 1: React frontend scaffold
-- [ ] Phase 1: Shared types package
-- [ ] Phase 1: Development scripts
-- [ ] Phase 1: Verification
+### Next Up
+- [ ] Phase 6: AI Command Engine (Gemini orchestration, planning, tool dispatch)
 
 ## Environment
 
